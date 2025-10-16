@@ -19,7 +19,7 @@ const options: swaggerJsdoc.Options = {
         description: 'Development server',
       },
       {
-        url: 'https://to-be-updated.com',
+        url: 'http://18.118.187.222:3000',
         description: 'Production server',
       },
     ],

@@ -1,7 +1,7 @@
 {
   "name": "my-profile-api",
   "version": "1.0.0",
-  "description": "A dynamic profile endpoint with cat facts integration (TypeScript)",
+  "description": "A dynamic profile endpoint with cat facts integration",
   "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
