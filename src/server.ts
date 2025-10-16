@@ -51,7 +51,7 @@ app.use(
   }),
 );
 
-app.use((req, res, next) => {
+app.use((req, _res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
   next();
 });
@@ -141,7 +141,7 @@ async function fetchCatFact() {
  *                   example: 2025-10-15T12:34:56.789Z
  */
 
-app.get('/me', async (req, res: Response<SuccessResponse | ErrorResponse>) => {
+app.get('/me', async (_req, res: Response<SuccessResponse | ErrorResponse>) => {
   try {
     const catFact: string = await fetchCatFact();
 
@@ -167,7 +167,7 @@ app.get('/me', async (req, res: Response<SuccessResponse | ErrorResponse>) => {
   }
 });
 
-app.use((req, res) => {
+app.use((_req, res) => {
   res.status(404).json({
     status: 'error',
     message: 'Endpoint not found',
@@ -175,7 +175,7 @@ app.use((req, res) => {
   });
 });
 
-app.use((err: Error, req: Request, res: Response) => {
+app.use((err: Error, _req: Request, res: Response) => {
   console.error('Unhandled error:', err);
   res.status(500).json({
     status: 'error',
